@@ -1,38 +1,50 @@
-# Layer-1 Cinematic Base Painting Prompt Template
+# Layer-1 Base Plate Prompt Templates (`PROMPT_TEMPLATE.md` — v2.0)
 
-Use this template to generate the **Layer-1 hand-painted base image** before passing it through `render_filmic_dots.py`. Replace every `<PLACEHOLDER>` with your scene specifics.
+Use these templates to generate the **Layer-1 photographic or painterly base plates** before running them through `filmic_dot_matrix`.
 
 ---
 
-## Prompt Template (English — Best Results for Image Models)
+## Template A — 35mm Kodak Portra 400 Nature Lakeside / Landscape (Recommended for Relaxing Loops!)
+
+Best for serene, luminous, non-childish nature loops (lakes, rivers, cherry-blossom canals, beaches, autumn parks, snowy winter pines).
 
 ```text
-Generate a single vertical portrait painting (aspect ratio 3:4, high resolution) in the nostalgic, hand-painted cinematic style of Studio Ghibli / Makoto Shinkai film background art (soft gouache and watercolor brushwork, atmospheric depth, filmic nostalgic color grading — NO text, NO borders, NO UI, NO pixel/dot filter, NO black comic outlines, NO cartoon/chibi proportions).
+35mm film photograph shot on Kodak Portra 400, natural golden-hour daylight, crisp atmospheric depth, luminous vivid yet natural filmic colors, subtle organic film grain — NO text, NO borders, NO UI, NO pixel/dot filter, NO cartoon/storybook look, NO miniature cabins or jagged triangle mountains.
 
-Scene & Cinematic Composition (deep 3D perspective, NOT a flat front-facing wall):
-- Camera angle: <e.g., low eye-level inside a lived-in wooden cabin at a gentle three-quarter perspective angle looking toward a frosted winter window, creating clear foreground, midground, and background depth>.
-- FOREGROUND FRAMING: <e.g., lush, organic, asymmetrical pine boughs / overhanging willow branches entering naturally from the right and top-right edge to frame the shot>.
-- MIDGROUND HERO ACTION (all interacting subjects grounded on the exact same floor plane):
-  - <Hero character: realistic painterly proportions, natural pose, zero black outlines, strong color separation from the surface beneath it>.
-  - <Hero motion object: e.g., hanging glass bauble / wooden swing / wind chime at exact physical reach height, accompanied by natural matching-scale environmental details so nothing feels lonely or oversized>.
-- SECONDARY MIDGROUND ELEMENT (perspective-angled): <e.g., rustic stone fireplace recessed into the angled left wall with organic crackling logs>.
-- BACKGROUND DEPTH: <e.g., tall wooden-mullioned frosted window overlooking a quiet twilight snowy mountain ridge, distant snow-laden pines, subtle snow-heavy roof overhang at the top pane, faint crescent moon>.
-
-Strict Physical Lighting & Nostalgic Filmic Palette:
-- Muted, harmonious, nostalgic filmic colors (<list 4–5 cohesive muted colors> — NO garish neon RGB, NO oversaturated plastic candy colors).
-- Strictly realistic light sources ONLY:
-  1. Primary key light: <exact position & warm/cool color — specify every surface facing it that catches light & specular reflection>.
-  2. Secondary rim/fill light: <exact position & color — specify subtle rim highlights and specular direction>.
-  3. Shadow discipline: Every surface facing AWAY from the key light (including any light-colored chest/belly fur or far side of foliage) falls naturally into rich, lifted cozy shadows (never pitch-black dead voids, never artificially glowing).
-- Subtle nostalgic atmosphere (<e.g., gentle dust motes in warm firelight, fine drifting snow or water sparkles>) without heavy milky fog.
+Composition (vertical 3:4 portrait, calm eye-level viewpoint):
+- FOREGROUND RIGHT FRAMING: A mature <tree species, e.g., white silver birch / weeping willow / cherry blossom> trunk rising naturally along the right edge (occupying ~12-15% of right margin), with organic gnarled wooden boughs arching left across the top sky.
+- HANGING HERO ELEMENT: A single <hanging object, e.g., weathered antique brass lantern / wooden wind chime / woven swing> hanging calmly from a lower right-side bough at mid-upper height, clearly separated against open water behind it.
+- MIDGROUND WATER: Wide tranquil lake/river surface from horizon (y ≈ 48%) down to foreground shore (y ≈ 85%), reflecting clear sky and <seasonal light>, crisp clear turquoise/teal water (NO muddy fog).
+- SKY & REAL LIGHT SOURCE: Bright <season> sky with a visible soft sun glow at upper-left (x ≈ 15%, y ≈ 22%) shining through an airy opening in the upper branches, casting luminous white-gold reflections directly beneath it on the water.
+- FAR HORIZON: Soft, low, naturally undulating distant wooded shoreline across the lake (NO symmetrical hills, NO repetitive peaks).
+- FOREGROUND SHORE BANK (bottom 15%): Natural lakeside pebbles/mossy earth bank with delicate wild shore grasses, leaving clean visual breathing room near the bottom.
 ```
 
 ---
 
-## Quick QC Checklist After Generating Layer 1
+## Template B — Multi-Season Pixel-Aligned Plate Series (Spring → Summer → Autumn → Winter)
 
-Before running `render_filmic_dots.py`, inspect the raw painting:
-- Does the room/landscape have real 3D perspective (angled lines, receding depth)?
-- Are all interacting objects on the same depth plane?
-- Are there any impossible highlights (light coming from nowhere, glowing shadow-side chest, lit underside of a backlit mountain)?
-- Is there ~10% vertical breathing room at the bottom so HUD text won't cover the hero subject's feet/tail?
+When generating 4 seasonal plates for a time-lapse loop, **always pass the first approved plate as the structural reference** and explicitly lock geometry:
+
+```text
+Keep the EXACT same camera position, horizon line (y ≈ 48.6%), birch trunk position along the right edge, hanging lantern position and size, and foreground pebble shoreline curve as the reference image — ONLY transform the season to <SEASON>:
+- SPRING: Fresh bright pastel-green leaves with delicate pink/white blossoms, bright aqua sunlit water, blooming spring wildflowers on the pebble bank.
+- SUMMER: Deeper lush emerald canopy, strong radiant golden sunlight shining through upper-left canopy opening, jewel-teal water with crisp shimmering sunlit glare.
+- AUTUMN: Warm amber-peach golden-hour sunset, golden & orange birch leaves thinning on branches, fallen amber leaves scattered across the pebble shoreline, antique brass lantern gently glowing warm inside.
+- WINTER CHRISTMAS: Crisp pastel glacier-blue winter sky, bare dark frosted birch twigs, a real matte red-and-white striped Christmas ribbon wrapped spirally around the birch trunk and lower bough, the hanging lantern transformed into a festive crimson-red and antique-gold Christmas lantern burning warmly inside, lake frozen into smooth glacier-blue ice, snow blanketing the pebble shoreline. Keep scale realistic (NO tiny skaters or people on the ice).
+```
+
+---
+
+## Template C — Painterly Cozy Interior (Ghibli / Shinkai Gouache Style)
+
+Best for cozy indoor scenes (fireplace, rain on window, desk lamp, winter cabin):
+
+```text
+Single vertical 3:4 painting in nostalgic Studio Ghibli / Makoto Shinkai gouache film background art style (lineless painterly brushwork, deep 1-point or 2-point 3D perspective, NO flat front-facing dollhouse wall, NO black comic outlines, NO cartoon/chibi proportions, NO text or UI).
+
+- Foreground framing on right/top edge for natural depth.
+- All interacting subjects grounded on the exact same floor/depth plane.
+- Strict physical lighting: define exact key light & rim light positions; EVERY surface facing away from the key light (including pale fur/snow/fabric) falls naturally into lifted cozy shadows; glossy specular highlights strictly match real light directions.
+- Color separation between warm subject and cool/deep background without black outlines.
+```

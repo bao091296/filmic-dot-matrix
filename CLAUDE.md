@@ -1,16 +1,28 @@
-# Agent Instructions — Filmic Dot-Matrix Pipeline
+# Agent Instructions — `filmic-dot-matrix` v2.0 Production Pipeline
 
-When creating any new vertical (9:16) nostalgic circular dot-matrix image or loop video in this style:
+When asked to create ANY relaxing loop video or still image in this circular dot-matrix / ASCII-pixel style (9:16 Reels/TikTok OR 16:9 YouTube):
 
-1. **Read `RULES.md` completely first** before designing or writing code. Every rule in `RULES.md` was derived from real production iterations and QC critiques.
-2. **Never use pure math primitives (SDF/Canvas/Three.js cones & ovals)** to sculpt complex organic scenes or characters. Always follow the **2-layer pipeline**:
-   - **Layer 1**: Generate or paint a rich, lineless, Ghibli/Shinkai-quality cinematic base image with true 3D perspective, foreground framing, nostalgic filmic palette, and physically consistent lighting using `PROMPT_TEMPLATE.md`.
-   - **Layer 2**: Process the base image through `render_filmic_dots.py` (`pixelSize = 8`, `radius = 4.0px`, `135×162` solid circles with ~24% soft local gap halation and surgical 1–2 dot sparkles).
-3. **Mandatory Still-First Gate**: Generate and get explicit user approval on **ONE single still image** before building any 30fps animation or rendering a full video.
-4. **Self-QC Every Still Before Presenting**: Visually inspect the rendered PNG and verify:
-   - True 3D perspective (no flat 2D wall elevation).
-   - Shared floor plane for interacting subjects.
-   - Zero black comic outlines on characters.
-   - Shadow-facing chest/belly/sides are darker than key-lit sides (never glowing white fur!).
-   - Glossy reflections match real light source directions.
-   - Subtle 1–2 dot sparkles (no harsh LED bloom blobs) and clean breathing room above bottom HUD text.
+1. **Read `RULES.md` and ALL 4 files in `docs/` BEFORE designing or writing code**:
+   - `docs/01_VISUAL_AND_COLOR_RULES.md`
+   - `docs/02_MOTION_AND_PHYSICS_RULES.md`
+   - `docs/03_OPTICS_AND_LAYOUT_RULES.md`
+   - `docs/04_NATURE_AUDIO_AND_QC_GATES.md`
+2. **Reuse the `filmic_dot_matrix` Python package directly** instead of rewriting boilerplate from scratch:
+   - `DotMatrixRenderer`, `tone_grade_grid`, `composite_hero_rgba` (`filmic_dot_matrix.optics`)
+   - `WaterEngine`, `make_anisotropic_fbm` (`filmic_dot_matrix.water`)
+   - `RigidPendulum`, `BirchCanopyEngine`, `ShoreGrassEngine`, `PerPixelTransitions` (`filmic_dot_matrix.physics`)
+   - `ForegroundWeatherEngine` (`filmic_dot_matrix.weather`)
+   - `CodePanelRenderer`, `extend_panorama_non_mirrored` (`filmic_dot_matrix.layout`)
+   - `NatureAudioEngine` (`filmic_dot_matrix.audio`)
+   - `VideoExporter`, `save_qc_sheet` (`filmic_dot_matrix.video`)
+3. **Never violate the Non-Negotiables**:
+   - **0% `cv2.remap`** on sky, branches, grass, or water.
+   - **ZERO rectangular cutout boxes** around moving heroes (always render full live water first, then premul-alpha composite foreground RGBA heroes on top).
+   - **ZERO full-frame ghostly crossfades** during seasonal/mood transitions (always transition per-pixel using dot-quantized waves/FBM thresholds).
+   - **Restrained 1x1 sparkles** (~150 for 9:16, ~195 for 16:9, concentrated along the sun path) + **foreground weather applied AFTER water/ice** so snow/leaves are never erased or drowned out.
+   - **Pure organic nature audio** by default (zero synth pads/music/percussive clicks; use `-c:v copy` remux if only tuning audio).
+   - **16:9 YouTube full-bleed (`1920×1080`, `240×135`)**: exact 1:1 circular dots, zero code/HUD, non-mirrored panoramic extension, sun & ice sheen strictly aligned to the real sun position.
+4. **Enforce All 3 Mandatory QC Gates**:
+   - Gate 1: Approve ONE still image first before animating.
+   - Gate 2: Inspect a 2×2 `--keyframes` contact sheet (~2s) visually before running a 720-frame render.
+   - Gate 3: Probe with `ffprobe`, watch & listen to the final MP4 directly, and delete all temporary `.wav` / QC PNGs when finished.

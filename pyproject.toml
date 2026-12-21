@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filmic-dot-matrix"
+version = "2.0.0"
+description = "Filmic circular dot-matrix & ASCII-pixel relaxing loop video engine, visual/motion/color rulebook, and pure nature ambience synthesizer (9:16 Reels/TikTok & 16:9 YouTube)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24.0",
+    "Pillow>=10.0.0",
+    "opencv-python>=4.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["filmic_dot_matrix*"]
